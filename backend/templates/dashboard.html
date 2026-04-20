@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body onload="loadHistory()">
+
+<div class="container">
+
+    <!-- MAIN IMAGE -->
+    <img src="{{ url_for('static', filename='health.png') }}" class="hero">
+
+    <h2>Health Dashboard</h2>
+
+    <!-- ICON ROW -->
+    <div class="icons">
+        <img src="{{ url_for('static', filename='heart.png') }}" class="icon">
+        <img src="{{ url_for('static', filename='temp.png') }}" class="icon">
+        <img src="{{ url_for('static', filename='chart.png') }}" class="icon">
+    </div>
+
+    <input id="name" placeholder="Name">
+<input id="heart_rate" placeholder="Heart Rate">
+<input id="temperature" placeholder="Temperature">
+<input id="bp" placeholder="Blood Pressure">
+<input id="spo2" placeholder="SpO₂">
+
+<button onclick="predict()">Predict</button>
+<nav>
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/profile">Profile</a> |
+    <a href="/history-page">History</a> |
+    <a href="/analytics">Analytics</a> |
+    <a href="/doctor">Doctor</a> |
+    <a href="/settings">Settings</a> |
+    <a href="/about">About</a> |
+    <a href="/contact">Help</a>
+</nav>
+<hr>
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<img src="{{ url_for('static', filename='health.png') }}" class="hero">
+
+<input id="name" placeholder="Name">
+<input id="heart_rate" placeholder="Heart Rate">
+<input id="temperature" placeholder="Temperature">
+<input id="bp" placeholder="Blood Pressure">
+<input id="spo2" placeholder="SpO₂">
+
+<button onclick="predict()">Predict</button>
+
+<h3 id="result"></h3>
+
+<canvas id="chart"></canvas>
+
+<h3>History</h3>
+<div id="history"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
+
+
+    <h3 id="result"></h3>
+
+    <canvas id="chart"></canvas>
+
+    <h3>History</h3>
+    <div id="history"></div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Virtual Health Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+   <div class="top-links">
+  <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+  <a href="{{ url_for('profile') }}">Profile</a> |
+  <a href="{{ url_for('history_page') }}">History</a> |
+  <a href="{{ url_for('analytics') }}">Analytics</a> |
+  <a href="{{ url_for('doctor') }}">Doctor</a> |
+  <a href="{{ url_for('settings') }}">Settings</a> |
+  <a href="{{ url_for('about') }}">About</a> |
+  <a href="{{ url_for('help_page') }}">Help</a>
+</div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>

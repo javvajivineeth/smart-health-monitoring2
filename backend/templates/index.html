@@ -1,0 +1,187 @@
+<img src="{{ url_for('static', filename='hero.png') }}" class="hero">
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Virtual Health Monitoring</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { font-family: Arial; text-align: center; }
+    input { padding: 8px; margin: 5px; }
+    button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 40px;
+    }
+    .page.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= PAGE 1 : LOGIN ================= -->
+<div class="page active" id="page1">
+  <h2 id="title">Login</h2>
+
+  <input id="username" placeholder="Username"><br><br>
+  <input id="password" type="password" placeholder="Password"><br><br>
+
+  <button onclick="login()">Login</button>
+  <button onclick="signup()">Signup</button>
+</div>
+
+<!-- ================= PAGE 2 : PROJECT DETAILS ================= -->
+<div class="page" id="page2">
+  <h1>Virtual Health Monitoring System</h1>
+
+  <p><b>Name:</b> Vineeth Javvaji</p>
+  <p><b>Roll No:</b> 2129-24-262-127</p>
+  <p><b>College:</b> Aurora College</p>
+  <p><b>Department:</b> MCA</p>
+  <p><b>Project Guide:</b> VIJAYSRI</p>
+
+  <button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- ================= PAGE 3 : PATIENT + CHART ================= -->
+<div class="page" id="page3">
+  <h3>Patient Details</h3>
+
+  <input id="name" placeholder="Patient Name"><br><br>
+  <input id="age" type="number" placeholder="Age"><br><br>
+
+  <input id="hr" type="number" placeholder="Heart Rate"><br><br>
+  <input id="temp" type="number" placeholder="Temperature"><br><br>
+
+  <button onclick="predict()">Predict</button>
+  <button onclick="loadHistory()">Show History</button>
+
+  <p id="result"></p>
+
+  <canvas id="healthChart" width="400" height="200"></canvas>
+
+  <br><br>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+const API = "http://127.0.0.1:5000";
+let chart;
+
+/* ---------- PAGE SWITCH ---------- */
+function nextPage(n) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + n).classList.add("active");
+}
+
+/* ---------- SIGNUP ---------- */
+async function signup() {
+  await fetch(API + "/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: username.value,
+      password: password.value
+    })
+  });
+  alert("Signup successful");
+}
+
+/* ---------- LOGIN ---------- */
+async function login() {
+  const res = await fetch(API + "/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: username.value,
+      password: password.value
+    })
+  });
+
+  if (res.ok) {
+    nextPage(2);
+    title.innerText = "Welcome " + username.value;
+  } else {
+    alert("Invalid credentials");
+  }
+}
+
+/* ---------- PREDICT ---------- */
+async function predict() {
+  const res = await fetch(API + "/predict", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: name.value,
+      age: age.value,
+      heart_rate: hr.value,
+      temperature: temp.value
+    })
+  });
+
+  const data = await res.json();
+
+  result.innerText =
+    "Patient: " + name.value +
+    " | Age: " + age.value +
+    " | Status: " + data.prediction;
+
+  drawChart(hr.value, temp.value);
+}
+
+/* ---------- BAR CHART ---------- */
+function drawChart(hr, temp) {
+  if (chart) chart.destroy();
+
+  chart = new Chart(document.getElementById("healthChart"), {
+    type: "bar",
+    data: {
+      labels: ["Heart Rate", "Temperature"],
+      datasets: [{
+        label: "Health Parameters",
+        data: [hr, temp],
+        backgroundColor: ["#ff6384", "#36a2eb"]
+      }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+
+/* ---------- HISTORY CHART ---------- */
+async function loadHistory() {
+  const res = await fetch(API + "/history");
+  const data = await res.json();
+
+  const labels = data.map(d => d.date);
+  const hrValues = data.map(d => d.heart_rate);
+
+  if (chart) chart.destroy();
+
+  chart = new Chart(document.getElementById("healthChart"), {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Heart Rate History",
+        data: hrValues,
+        borderColor: "red",
+        fill: false
+      }]
+    }
+  });
+}
+
+/* ---------- LOGOUT ---------- */
+function logout() {
+  nextPage(1);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='health.png') }}" class="hero">
+    <div class="icons">
+    <img src="{{ url_for('static', filename='heart.png') }}" class="icon">
+    <img src="{{ url_for('static', filename='temp.png') }}" class="icon">
+</div>
+
+<div class="container">
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966480.png" class="hero">
+    <h2>Login</h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p><a href="/signup-page">New user? Signup</a></p>
+</div>
+
+<script>
+async function login(){
+    const res = await fetch("/login",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            username:username.value,
+            password:password.value
+        })
+    });
+    if(res.ok) window.location="/dashboard";
+    else alert("Invalid credentials");
+}
+if(res.ok){
+    window.location.href = "/dashboard";
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Virtual Health Monitoring</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <h2>Login</h2>
+  <input id="loginUser" placeholder="Username"><br><br>
+  <input id="loginPass" type="password" placeholder="Password"><br><br>
+  <button onclick="login()">Login</button>
+  <p onclick="showSignup()">New user? Signup</p>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupBox" style="display:none">
+  <h2>Signup</h2>
+  <input id="signupUser" placeholder="Username"><br><br>
+  <input id="signupPass" type="password" placeholder="Password"><br><br>
+  <button onclick="signup()">Signup</button>
+  <p onclick="showLogin()">Already have account? Login</p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none">
+  <h2>Health Dashboard</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="heart_rate" placeholder="Heart Rate">
+  <input id="bp" placeholder="BP">
+  <input id="temperature" placeholder="Temperature">
+  <button onclick="submitData()">Submit</button>
+
+  <h3>Health Analytics</h3>
+  <canvas id="healthChart"></canvas>
+
+  <br>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
